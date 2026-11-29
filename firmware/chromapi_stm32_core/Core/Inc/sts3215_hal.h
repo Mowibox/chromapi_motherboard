@@ -107,6 +107,7 @@ typedef struct {
 
 	uint16_t rx_accum_len;
 	uint16_t rx_consumed_len;
+	uint16_t rx_tail;  // next unread index of rx_buf, the ring the RX DMA fills nonstop
 
 	/* Transfer metadata */
 	bool is_broadcast;
@@ -128,7 +129,8 @@ typedef struct {
  * ========================================================================= */
 
 /**
- * @brief Initialise the HAL handle. Call once before any other function.
+ * @brief Initialise the HAL handle and start the RX DMA (circular mode, see the README). Call once before any
+ *        other function, after the UART and DMA init.
  *
  * @param hservo           Handle to initialise
  * @param huart            Pointer to the CubeMX-generated UART handle
@@ -173,7 +175,8 @@ STS3215_Status_t STS3215_HAL_SendFrame(STS3215_HAL_Handle_t *hservo,
 		uint8_t               expected_replies);
 
 /**
- * @brief Periodic tick — call from main loop or RTOS task (not from IRQ).
+ * @brief Periodic tick — call from main loop or RTOS task (not from IRQ), as often as possible: the replies are
+ *        pulled from the RX DMA ring and parsed here.
  */
 void STS3215_HAL_Process(STS3215_HAL_Handle_t *hservo);
 
@@ -199,7 +202,7 @@ bool STS3215_HAL_IsIdle(const STS3215_HAL_Handle_t *hservo);
 /** Route from HAL_UART_TxCpltCallback */
 void STS3215_HAL_TxCpltCallback(STS3215_HAL_Handle_t *hservo);
 
-/** Route from HAL_UARTEx_RxEventCallback */
+/** No-op since replies are pulled by STS3215_HAL_Process(); kept so that existing routing still builds */
 void STS3215_HAL_RxEventCallback(STS3215_HAL_Handle_t *hservo, uint16_t size);
 
 /** Route from HAL_UART_ErrorCallback */
