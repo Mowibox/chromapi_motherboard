@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Chromapi's Raspberry Pi Interface")
-		(rev "v1.0.0")
+		(rev "v1.1.0")
 		(company "Chroma")
 		(comment 1 "Ousmane THIONGANE")
 	)
@@ -11961,7 +11961,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESQ-120-13-G-D"
+		(property "MPN" "ESQ-120-33-G-D"
 			(at 147.32 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -11972,7 +11972,7 @@
 				)
 			)
 		)
-		(property "JLCPCB Part #" ""
+		(property "JLCPCB Part #" "C21435899"
 			(at 147.32 100.33 0)
 			(hide yes)
 			(show_name no)

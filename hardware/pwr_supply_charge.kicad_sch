@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Chromapi's Power Supply & Charge")
-		(rev "v1.0.0")
+		(rev "v1.1.0")
 		(company "Chroma")
 		(comment 1 "Ousmane THIONGANE")
 	)
