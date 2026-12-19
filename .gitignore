@@ -129,3 +129,6 @@ Debug/
 Release/
 *.launch
 *sfrview.prefs
+
+# JLCPCB plugin output
+hardware/jlcpcb/
